@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#e9e0d2" />
+  <title>住まいと暮らしチェック（志木モデル）</title>
+  <style>
+    :root{
+      --bg:#eee6d8;
+      --bg-soft:#f7f2ea;
+      --paper:#fffdfa;
+      --paper-2:#fbf7f0;
+      --text:#3f342d;
+      --muted:#7b6c60;
+      --line:#decfbc;
+      --shadow:0 12px 34px rgba(74,56,39,.10);
+      --shadow-soft:0 8px 20px rgba(74,56,39,.08);
+      --radius-xl:30px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --green-1:#72bd82;
+      --green-2:#4f9f63;
+      --green-deep:#3f8452;
+      --red-1:#de7b7a;
+      --red-2:#cb5d5d;
+      --red-deep:#b84e4e;
+      --gold-1:#c4ab79;
+      --gold-2:#b5975f;
+      --gold-deep:#9f8250;
+      --cream:#fffaf3;
+      --cream-2:#f7efe1;
+      --white:#ffffff;
+      --accent:#8a7559;
+      --ok:#5e9f6e;
+      --warn:#d38b54;
+      --danger:#cb6363;
+      --tap:64px;
+      --fs-12:12px;
+      --fs-13:13px;
+      --fs-14:14px;
+      --fs-15:15px;
+      --fs-16:16px;
+      --fs-18:18px;
+      --fs-20:20px;
+      --fs-22:22px;
+      --fs-24:24px;
+      --fs-28:28px;
+      --fs-34:34px;
+      --fs-40:40px;
+      --lh-tight:1.35;
+      --lh:1.6;
+      --lh-loose:1.8;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      background:
+        radial-gradient(circle at top, #f6f1e8 0%, var(--bg) 48%, #e7ddcf 100%);
+      color:var(--text);
+      font-family:
+        -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",
+        "Noto Sans JP",sans-serif;
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .page{
+      width:min(100%, 760px);
+      margin:0 auto;
+      padding:22px 16px 40px;
+    }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(250,244,235,.96));
+      border:1px solid rgba(222,207,188,.95);
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      padding:24px 20px 22px;
+      margin-bottom:18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -50px -60px auto;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(196,171,121,.18), rgba(196,171,121,0));
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      min-height:34px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:linear-gradient(180deg, #f8f1e6, #f3e7d4);
+      border:1px solid #e2d2bb;
+      color:#7f684d;
+      font-size:var(--fs-13);
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+
+    .title{
+      margin:14px 0 8px;
+      font-size:clamp(28px, 7vw, 40px);
+      line-height:1.2;
+      font-weight:900;
+      letter-spacing:.01em;
+      color:#43362e;
+    }
+
+    .lead{
+      margin:0;
+      font-size:var(--fs-18);
+      line-height:var(--lh-loose);
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .stack{
+      display:grid;
+      gap:18px;
+    }
+
+    .card{
+      position:relative;
+      border-radius:var(--radius-xl);
+      padding:18px 18px 20px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(222,207,188,.9);
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(250,246,239,.98));
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+    }
+
+    .card-green{
+      background:linear-gradient(180deg, #6fba7f 0%, #59a96b 100%);
+      border-color:rgba(79,128,88,.26);
+      color:#fff;
+    }
+
+    .card-red{
+      background:linear-gradient(180deg, #d97776 0%, #c85f5f 100%);
+      border-color:rgba(153,67,67,.28);
+      color:#fff;
+    }
+
+    .card-gold{
+      background:linear-gradient(180deg, #c0a572 0%, #af915d 100%);
+      border-color:rgba(142,112,66,.30);
+      color:#fff;
+    }
+
+    .card-cream{
+      background:linear-gradient(180deg, #fffdf9 0%, #f8f1e6 100%);
+      border-color:#dfd0be;
+      color:var(--text);
+    }
+
+    .section-top{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .section-no{
+      font-size:var(--fs-16);
+      font-weight:900;
+      letter-spacing:.01em;
+      line-height:1.3;
+      opacity:.98;
+    }
+
+    .section-label{
+      font-size:var(--fs-14);
+      font-weight:800;
+      letter-spacing:.02em;
+      opacity:.96;
+    }
+
+    .card-green .section-no,
+    .card-green .section-label,
+    .card-red .section-no,
+    .card-red .section-label,
+    .card-gold .section-no,
+    .card-gold .section-label{
+      color:rgba(255,255,255,.96);
+    }
+
+    .card-cream .section-no,
+    .card-cream .section-label,
+    .card .section-no,
+    .card .section-label{
+      color:#856f5a;
+    }
+
+    .big{
+      margin:0 0 12px;
+      font-size:clamp(28px, 6.6vw, 54px);
+      line-height:1.28;
+      font-weight:900;
+      letter-spacing:-.01em;
+      word-break:keep-all;
+      overflow-wrap:anywhere;
+    }
+
+    .big.smaller{
+      font-size:clamp(24px, 5.8vw, 42px);
+      line-height:1.32;
+    }
+
+    .desc{
+      margin:0;
+      font-size:var(--fs-18);
+      line-height:1.8;
+      font-weight:700;
+      color:inherit;
+      opacity:.96;
+    }
+
+    .soft-text{
+      margin:0;
+      font-size:var(--fs-18);
+      line-height:1.85;
+      font-weight:700;
+      color:#6f6157;
+    }
+
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(248,242,232,.98));
+      border:1px solid #dfd0be;
+      border-radius:26px;
+      padding:20px 18px;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .panel-title{
+      margin:0 0 14px;
+      font-size:clamp(24px, 6vw, 40px);
+      line-height:1.3;
+      font-weight:900;
+      color:#4b3d34;
+      word-break:keep-all;
+    }
+
+    .result-badge{
+      display:inline-flex;
+      align-items:center;
+      min-height:38px;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:var(--fs-14);
+      font-weight:900;
+      letter-spacing:.03em;
+      color:#fff;
+      background:linear-gradient(180deg, #d88b60, #ca7552);
+      box-shadow:0 8px 16px rgba(202,117,82,.18);
+      margin-bottom:12px;
+    }
+
+    .list{
+      display:grid;
+      gap:14px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    .list-item{
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(249,244,236,.98));
+      border:1px solid #e0d1bf;
+      border-radius:22px;
+      padding:16px 16px;
+    }
+
+    .list-k{
+      display:block;
+      margin-bottom:8px;
+      font-size:var(--fs-14);
+      line-height:1.5;
+      font-weight:900;
+      color:#8c755d;
+      letter-spacing:.02em;
+    }
+
+    .list-v{
+      display:block;
+      font-size:var(--fs-24);
+      line-height:1.45;
+      font-weight:900;
+      color:#463930;
+      word-break:keep-all;
+      overflow-wrap:anywhere;
+    }
+
+    .list-v.small{
+      font-size:var(--fs-20);
+      line-height:1.65;
+      font-weight:800;
+      color:#5b4d43;
+    }
+
+    .contacts{
+      display:grid;
+      gap:16px;
+      margin-top:14px;
+    }
+
+    .contact-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(248,242,232,.98));
+      border:1px solid #dfd0be;
+      border-radius:24px;
+      padding:18px 16px 18px;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .contact-name{
+      margin:0 0 8px;
+      font-size:clamp(24px, 5.8vw, 40px);
+      line-height:1.32;
+      font-weight:900;
+      color:#45372f;
+      word-break:keep-all;
+      overflow-wrap:anywhere;
+    }
+
+    .contact-area{
+      margin:0 0 14px;
+      font-size:var(--fs-18);
+      line-height:1.6;
+      color:#857565;
+      font-weight:800;
+    }
+
+    .phone-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      min-height:72px;
+      padding:16px 18px;
+      border-radius:22px;
+      border:1px solid rgba(63,132,82,.30);
+      background:linear-gradient(180deg, #69b77c 0%, #4d9e60 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        0 10px 18px rgba(71,132,89,.18);
+      color:#fff;
+      font-weight:900;
+      font-size:clamp(22px, 5vw, 34px);
+      line-height:1.2;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .phone-icon{
+      flex:0 0 auto;
+      width:28px;
+      height:28px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      line-height:1;
+    }
+
+    .phone-text{
+      flex:1 1 auto;
+      min-width:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      white-space:nowrap;
+    }
+
+    .phone-label{
+      font-size:clamp(19px, 4.2vw, 28px);
+      font-weight:900;
+      letter-spacing:.01em;
+      opacity:.98;
+      flex:0 0 auto;
+    }
+
+    .phone-number{
+      font-size:clamp(26px, 5.6vw, 38px);
+      font-weight:900;
+      letter-spacing:.01em;
+      flex:0 0 auto;
+    }
+
+    .note{
+      margin:16px 2px 0;
+      font-size:var(--fs-16);
+      line-height:1.9;
+      color:#716256;
+      font-weight:800;
+    }
+
+    .retry-btn,
+    .yt-btn,
+    .line-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      min-height:92px;
+      border-radius:26px;
+      padding:20px 22px;
+      text-align:center;
+      font-size:clamp(26px, 6.2vw, 46px);
+      line-height:1.32;
+      font-weight:900;
+      letter-spacing:-.01em;
+      border:1px solid transparent;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16),
+        0 12px 24px rgba(74,56,39,.12);
+    }
+
+    .line-btn{
+      background:linear-gradient(180deg, #71ba80 0%, #58a969 100%);
+      border-color:rgba(76,122,83,.24);
+      color:#fff;
+    }
+
+    .yt-btn{
+      background:linear-gradient(180deg, #d87978 0%, #c85f60 100%);
+      border-color:rgba(154,74,74,.26);
+      color:#fff;
+    }
+
+    .retry-btn{
+      background:linear-gradient(180deg, #c1a472 0%, #af905b 100%);
+      border-color:rgba(143,111,68,.28);
+      color:#fff;
+    }
+
+    .copy-box{
+      width:100%;
+      min-height:176px;
+      margin-top:10px;
+      padding:16px 16px;
+      resize:vertical;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.26);
+      background:rgba(255,255,255,.13);
+      color:#fff;
+      font-size:var(--fs-18);
+      line-height:1.85;
+      font-weight:800;
+      outline:none;
+    }
+
+    .copy-box::placeholder{color:rgba(255,255,255,.86)}
+
+    .subtle{
+      margin-top:10px;
+      font-size:var(--fs-16);
+      line-height:1.8;
+      font-weight:800;
+      opacity:.96;
+    }
+
+    .footer-space{
+      height:6px;
+    }
+
+    @media (max-width:420px){
+      .page{
+        padding:16px 12px 34px;
+      }
+      .hero{
+        padding:20px 16px 18px;
+        border-radius:28px;
+      }
+      .card,
+      .panel,
+      .contact-card{
+        border-radius:22px;
+      }
+      .big{
+        line-height:1.34;
+      }
+      .desc,
+      .soft-text,
+      .note,
+      .copy-box{
+        font-size:17px;
+      }
+      .phone-btn{
+        min-height:68px;
+        padding:14px 14px;
+      }
+      .phone-label{
+        font-size:19px;
+      }
+      .phone-number{
+        font-size:29px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">志木モデル　住まいと暮らしチェック結果</span>
+      <h1 class="title">住まいと暮らしチェック結果</h1>
+      <p class="lead">今の状態を整理し、これからの暮らしを考えるための結果画面です。</p>
+    </section>
+
+    <section class="stack">
+      <section class="panel">
+        <span class="result-badge">総合結果</span>
+        <h2 class="panel-title">なるべく早く相談したい段階です</h2>
+        <ul class="list">
+          <li class="list-item">
+            <span class="list-k">特に注意したいところ</span>
+            <span class="list-v">生活機能、人間関係・孤立</span>
+          </li>
+          <li class="list-item">
+            <span class="list-k">このままの見通し</span>
+            <span class="list-v small">今のまま一人で抱えると、暮らしの負担が強くなり、家のことや連絡の準備も後回しになりやすい状態です。</span>
+          </li>
+          <li class="list-item">
+            <span class="list-k">まずしてほしいこと</span>
+            <span class="list-v small">今のうちに家のことと連絡先を整理し、必要に応じて地域包括支援センターへ相談してください。</span>
+          </li>
+          <li class="list-item">
+            <span class="list-k">必要に応じて考えたい支援</span>
+            <span class="list-v small">生活機能・健康の負担が強い時だけ、必要に応じて介護保険や介護認定も考えます。一律に勧めるものではありません。</span>
+          </li>
+          <li class="list-item">
+            <span class="list-k">整理コメント</span>
+            <span class="list-v small">まずは地域包括支援センターに相談し、社会福祉士を中心に今の状況を整理する。その上で、必要に応じて社会福祉協議会や医療、介護、住まい、法律などの支援につないでいく。</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card card-green">
+        <div class="section-top">
+          <div class="section-no">8.</div>
+          <div class="section-label">LINE送信用コメント</div>
+        </div>
+        <h2 class="big smaller">家族へ送る文を開く</h2>
+        <p class="desc">【住まいと暮らしチェック結果】<br>総合判定：なるべく早く相談したい段階です</p>
+        <textarea class="copy-box" readonly>【住まいと暮らしチェック結果】
+総合判定：なるべく早く相談したい段階です
+
+特に注意したいところ：生活機能、人間関係・孤立
+
+今のうちに家のことと連絡先を整理したいです。</textarea>
+      </section>
+
+      <section class="card card-green">
+        <div class="section-top">
+          <div class="section-no">9.</div>
+          <div class="section-label">LINE導線（仮）</div>
+        </div>
+        <h2 class="big smaller">本来は地域包括支援センター<br>LINE相談が入る場所</h2>
+        <p class="desc">今は仮の導線イメージです。</p>
+        <div style="height:14px"></div>
+        <a class="line-btn" href="https://lin.ee/kf5lGQ5" target="_blank" rel="noopener noreferrer">町内会LINEを見る</a>
+      </section>
+
+      <section class="card card-cream">
+        <div class="section-top">
+          <div class="section-no">10.</div>
+          <div class="section-label">相談・連絡先</div>
+        </div>
+        <h2 class="big" style="color:#4a3b31;">まずは地域包括支援センターに相談</h2>
+        <p class="soft-text">相談の入口として、今の状況を整理しながら必要な支援につないでいきます。</p>
+
+        <div class="contacts">
+          <article class="contact-card">
+            <h3 class="contact-name">高齢者あんしん相談センター<br>せせらぎ</h3>
+            <p class="contact-area">宗岡北地区担当</p>
+            <a class="phone-btn" href="tel:0484852113">
+              <span class="phone-icon">☎︎</span>
+              <span class="phone-text">
+                <span class="phone-label">電話する</span>
+                <span class="phone-number">048-485-2113</span>
+              </span>
+            </a>
+          </article>
+        </div>
+
+        <p class="note">生活機能・健康系の負担が強い時だけ、必要に応じて介護保険や介護認定も考えます。一律に勧めるものではありません。</p>
+      </section>
+
+      <section class="card card-red">
+        <div class="section-top">
+          <div class="section-no">11.</div>
+          <div class="section-label">志木モデルYouTubeチャンネル</div>
+        </div>
+        <h2 class="big">志木モデルYouTubeチャンネルを見る</h2>
+        <p class="desc">住まいと暮らし、空き家予防、早めの備えに関する動画をまとめています。</p>
+        <div style="height:14px"></div>
+        <a class="yt-btn" href="https://www.youtube.com/@Shiki-Model" target="_blank" rel="noopener noreferrer">チャンネルを開く</a>
+      </section>
+
+      <section class="card card-gold">
+        <h2 class="big" style="margin-bottom:0;">もう一度チェックする</h2>
+        <div style="height:14px"></div>
+        <a class="retry-btn" href="#" onclick="location.reload(); return false;">最初からやり直す</a>
+      </section>
+
+      <div class="footer-space"></div>
+    </section>
+  </main>
+</body>
+</html>
